@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b1012" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-3%20-3%2022%2022%22%3E%3Crect%20x%3D%22-3%22%20y%3D%22-3%22%20width%3D%2222%22%20height%3D%2222%22%20rx%3D%225%22%20fill%3D%22%23141d1f%22/%3E%3Cg%20fill%3D%22%23b9ec6c%22%20stroke%3D%22%23b9ec6c%22%20stroke-width%3D%22.5%22%3E%3Cpath%20d%3D%22M15.76%2C3.07l-5-3h0a.47.47%2C0%2C0%2C0-.46%2C0h0L5.5%2C2.92.76.07a.54.54%2C0%2C0%2C0-.51%2C0A.52.52%2C0%2C0%2C0%2C0%2C.5v12a.5.5%2C0%2C0%2C0%2C.24.43l5%2C3h0a.47.47%2C0%2C0%2C0%2C.46%2C0h0l4.74-2.85%2C4.74%2C2.85a.48.48%2C0%2C0%2C0%2C.26.07.57.57%2C0%2C0%2C0%2C.25-.06A.52.52%2C0%2C0%2C0%2C16%2C15.5V3.5A.5.5%2C0%2C0%2C0%2C15.76%2C3.07ZM1%2C1.38l4%2C2.4V14.62l-4-2.4ZM11.65%2C8.65%2C10.5%2C9.79%2C9.35%2C8.65a1.63%2C1.63%2C0%2C0%2C1%2C2.3-2.3A1.64%2C1.64%2C0%2C0%2C1%2C11.65%2C8.65Zm3.35%2C6-4-2.4V10.71l1.35-1.36a2.6%2C2.6%2C0%2C0%2C0%2C0-3.7%2C2.68%2C2.68%2C0%2C0%2C0-3.7%2C0%2C2.61%2C2.61%2C0%2C0%2C0%2C0%2C3.7L10%2C10.71v1.51l-4%2C2.4V3.78l4-2.4V3.5a.5.5%2C0%2C0%2C0%2C1%2C0V1.38l4%2C2.4ZM10.85%2C7.15A.5.5%2C0%2C0%2C1%2C10.5%2C8a.41.41%2C0%2C0%2C1-.19%2C0%2C.36.36%2C0%2C0%2C1-.16-.11.48.48%2C0%2C0%2C1%2C0-.7A.5.5%2C0%2C0%2C1%2C10.85%2C7.15Z%22/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <title>Road Trip Planner</title>
+    <link rel="stylesheet" href="maplibre-gl.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-map" viewBox="0 0 16 16">
+        <path
+          d="M15.76,3.07l-5-3h0a.47.47,0,0,0-.46,0h0L5.5,2.92.76.07a.54.54,0,0,0-.51,0A.52.52,0,0,0,0,.5v12a.5.5,0,0,0,.24.43l5,3h0a.47.47,0,0,0,.46,0h0l4.74-2.85,4.74,2.85a.48.48,0,0,0,.26.07.57.57,0,0,0,.25-.06A.52.52,0,0,0,16,15.5V3.5A.5.5,0,0,0,15.76,3.07ZM1,1.38l4,2.4V14.62l-4-2.4ZM11.65,8.65,10.5,9.79,9.35,8.65a1.63,1.63,0,0,1,2.3-2.3A1.64,1.64,0,0,1,11.65,8.65Zm3.35,6-4-2.4V10.71l1.35-1.36a2.6,2.6,0,0,0,0-3.7,2.68,2.68,0,0,0-3.7,0,2.61,2.61,0,0,0,0,3.7L10,10.71v1.51l-4,2.4V3.78l4-2.4V3.5a.5.5,0,0,0,1,0V1.38l4,2.4ZM10.85,7.15A.5.5,0,0,1,10.5,8a.41.41,0,0,1-.19,0,.36.36,0,0,1-.16-.11.48.48,0,0,1,0-.7A.5.5,0,0,1,10.85,7.15Z"
+        />
+      </symbol>
+      <symbol id="i-map-pin" viewBox="-1.12 0 15.999 15.999">
+        <path
+          d="M-12,16a1.48,1.48,0,0,1-1.048-.433l-3.818-3.818a6.837,6.837,0,0,1-2.016-4.867,6.833,6.833,0,0,1,2.016-4.865A6.837,6.837,0,0,1-12,0,6.837,6.837,0,0,1-7.134,2.016,6.833,6.833,0,0,1-5.118,6.881a6.837,6.837,0,0,1-2.016,4.867l-3.818,3.818h0A1.48,1.48,0,0,1-12,16Zm0-15a5.843,5.843,0,0,0-4.159,1.723,5.889,5.889,0,0,0,0,8.318l3.818,3.818a.485.485,0,0,0,.682,0l3.818-3.818a5.889,5.889,0,0,0,0-8.318A5.843,5.843,0,0,0-12,1Zm0,9.159a3.281,3.281,0,0,1-3.277-3.277A3.281,3.281,0,0,1-12,3.6,3.281,3.281,0,0,1-8.723,6.882,3.281,3.281,0,0,1-12,10.159ZM-12,4.6a2.28,2.28,0,0,0-2.277,2.278A2.28,2.28,0,0,0-12,9.159,2.28,2.28,0,0,0-9.723,6.882,2.28,2.28,0,0,0-12,4.6Z"
+          transform="translate(18.882)"
+        />
+      </symbol>
+      <symbol id="i-compass" viewBox="0 0 16 16">
+        <path
+          d="M28,0a8,8,0,1,0,8,8A8.009,8.009,0,0,0,28,0Zm0,15a7,7,0,1,1,7-7A7.008,7.008,0,0,1,28,15ZM31.314,4.036l-5,2a.47.47,0,0,0-.064.046.448.448,0,0,0-.1.071.425.425,0,0,0-.072.1c-.013.022-.035.037-.045.061l-2,5a.5.5,0,0,0,.65.65l5-2a.47.47,0,0,0,.064-.046.448.448,0,0,0,.1-.071.425.425,0,0,0,.072-.1c.013-.022.035-.037.045-.061l2-5a.5.5,0,0,0-.65-.65ZM25.4,10.6,26.683,7.39,28.61,9.317Z"
+          transform="translate(-20)"
+        />
+      </symbol>
+    </svg>
+    <div id="map"></div>
+    <div id="nomap" hidden></div>
+    <div class="bento">
+      <div class="left">
+        <section class="g head">
+          <div class="top">
+            <span class="logo"
+              ><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-map" /></svg></span
+            ><input id="name" aria-label="Trip name" placeholder="Untitled trip" maxlength="40" /><button
+              class="q"
+              id="open"
+              title="Open a saved GPX trip"
+            >
+              Open</button
+            ><button class="q" id="new">New</button>
+          </div>
+          <div class="box">
+            <svg
+              width="15"
+              height="15"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="6.5" cy="6.5" r="4.7" />
+              <path d="M10.2 10.2 13.6 13.6" /></svg
+            ><input
+              id="q"
+              autocomplete="off"
+              spellcheck="false"
+              role="combobox"
+              aria-label="Add a stop"
+              aria-expanded="false"
+              aria-controls="res"
+              placeholder="Add an address, city or place"
+            />
+            <ul id="res" role="listbox" hidden></ul>
+          </div>
+        </section>
+        <section class="g stops">
+          <h2>
+            <span style="flex: 1">Stops</span
+            ><button class="q" id="auto" aria-haspopup="dialog" title="Put your stops in the fastest order">
+              <svg class="ic" width="14" height="14" aria-hidden="true"><use href="#i-compass" /></svg>Auto
+              arrange</button
+            ><button class="q" id="round" title="End up back where you started">Round trip</button>
+          </h2>
+          <ol id="list"></ol>
+        </section>
+      </div>
+      <div class="right">
+        <section class="g t w">
+          <div class="k">Get there</div>
+          <div class="v big" id="arr" aria-live="polite"></div>
+          <div class="note" id="arrd"></div>
+        </section>
+        <section class="g t w">
+          <div class="k" id="lvl">Head out</div>
+          <div class="when">
+            <input type="date" id="date" aria-label="Departure date" /><input
+              type="time"
+              id="leave"
+              aria-label="Departure time"
+            />
+          </div>
+        </section>
+        <section class="g t">
+          <div class="k">Driving</div>
+          <div class="v" id="time"></div>
+        </section>
+        <section class="g t">
+          <div class="k">At stops</div>
+          <div class="v" id="rest"></div>
+        </section>
+        <section class="g t">
+          <div class="k">Distance</div>
+          <div class="v" id="dist"></div>
+        </section>
+        <section class="g t" id="longt">
+          <div class="k">Longest stretch</div>
+          <div class="v" id="long"></div>
+        </section>
+        <section class="g t w">
+          <div class="k">Traffic</div>
+          <div class="segc" role="group" aria-label="Traffic allowance">
+            <button data-t="off">None</button><button data-t="typ">Typical</button
+            ><button data-t="bad">Bad</button>
+          </div>
+          <div class="note" id="tn"></div>
+          <a class="live" id="live" target="_blank" rel="noopener" hidden>Check live traffic</a>
+        </section>
+      </div>
+      <div class="g ctl" role="group" aria-label="Map controls">
+        <button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">&minus;</button
+        ><button id="fit">Fit trip</button><i></i><button id="sat" aria-pressed="true">Satellite</button
+        ><button id="ter" aria-pressed="false">Terrain</button>
+      </div>
+      <section class="g line">
+        <div class="hd">
+          <b>Timeline</b
+          ><span class="k"
+            ><span id="lh"></span><span class="key d" id="kd">Longer w/ no break</span
+            ><span class="key" id="ks">Break</span></span
+          >
+        </div>
+        <div id="bar"></div>
+      </section>
+      <section class="g send">
+        <div class="k" id="how">Goes in the GPX folder on your nüvi</div>
+        <div id="warn"></div>
+        <button id="save" disabled>Save trip for GPS (.gpx)</button
+        ><input type="file" id="file" accept=".gpx" hidden />
+      </section>
+    </div>
+    <div id="menu" role="menu" hidden></div>
+    <form id="arr2" role="dialog" aria-label="Auto arrange" hidden>
+      <b>Auto arrange</b>
+      <p>Pick your start & end. Everything in between goes in the fastest order.</p>
+      <label>Start<select id="as"></select></label><label>End<select id="ae"></select></label>
+      <div class="ab">
+        <button type="button" class="q" id="ax">Cancel</button
+        ><button class="b" id="ago">Arrange stops</button>
+      </div>
+    </form>
+    <div id="toast" role="status" hidden></div>
+    <script src="maplibre-gl.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
